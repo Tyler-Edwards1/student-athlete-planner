@@ -4,350 +4,236 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student-Athlete Command Center</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #F1F5F9; color: #0F172A; }
-    .navy-grad { background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%); }
-    .card { background: #FFF; border: 1px solid #E2E8F0; border-radius: 16px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
-  </style>
+  <script src="https://tailwindcss.com"></script>
 </head>
-<body class="min-h-screen pb-12">
+<body class="bg-slate-100 text-slate-900 font-sans pb-12">
 
-  <header class="navy-grad text-white shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+  <header class="bg-gradient-to-r from-slate-900 to-blue-900 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-6">
+      <div class="flex flex-wrap justify-between items-center gap-4">
         <div>
-          <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-300 bg-white/10 px-3 py-1 rounded-full mb-2">Student-Athlete Command Center</span>
-          <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-300 bg-white/10 px-3 py-1 rounded-full">Student-Athlete Command Center</span>
+          <div class="flex flex-wrap items-center gap-2 mt-2">
             <h1 class="text-2xl sm:text-3xl font-extrabold">Welcome back,</h1>
-            <input id="athleteName" type="text" placeholder="Enter Your Name" class="bg-white/10 border-b-2 border-sky-400 text-white placeholder-sky-200/70 text-2xl sm:text-3xl font-extrabold px-2 py-0.5 rounded-t focus:outline-none w-56 sm:w-64" />
+            <input id="inName" type="text" placeholder="Enter Your Name" class="bg-white/10 border-b-2 border-sky-400 text-white placeholder-sky-200 text-2xl sm:text-3xl font-extrabold px-2 py-0.5 rounded-t focus:outline-none w-56" />
           </div>
-          <div class="flex flex-wrap gap-2 mt-2 text-sm">
-            <input id="athleteSport" type="text" placeholder="Sport (e.g., Varsity Basketball)" class="bg-white/10 px-2.5 py-1 rounded text-white placeholder-sky-200/70 focus:outline-none" />
-            <input id="athleteGrad" type="text" placeholder="Class of 2028" class="bg-white/10 px-2.5 py-1 rounded text-white placeholder-sky-200/70 focus:outline-none w-36" />
+          <div class="flex gap-2 mt-2 text-sm">
+            <input id="inSport" type="text" placeholder="Sport (e.g. Varsity Soccer)" class="bg-white/10 px-2.5 py-1 rounded text-white placeholder-sky-200 focus:outline-none" />
+            <input id="inGrad" type="text" placeholder="Class of 2028" class="bg-white/10 px-2.5 py-1 rounded text-white placeholder-sky-200 focus:outline-none w-32" />
           </div>
         </div>
         <div class="flex gap-2">
-          <button onclick="loadSampleData()" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950">Load Sample Data</button>
-          <button onclick="clearAllData()" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20">Clear My Board</button>
+          <button onclick="loadDemo()" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950">Load Sample Data</button>
+          <button onclick="resetAll()" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20">Clear Board</button>
         </div>
       </div>
 
-      <nav class="flex gap-2 mt-6 border-t border-white/10 pt-4 overflow-x-auto">
-        <button onclick="switchTab('dashboard')" id="tab-dashboard" class="px-4 py-2 rounded-lg text-sm font-bold bg-sky-400 text-slate-950">Daily Dashboard</button>
-        <button onclick="switchTab('workouts')" id="tab-workouts" class="px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20">Workouts &amp; PR Log</button>
-        <button onclick="switchTab('recruiting')" id="tab-recruiting" class="px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20">College Recruiting</button>
-      </nav>
+      <div class="flex gap-2 mt-5 pt-4 border-t border-white/10">
+        <button onclick="openTab('dash')" id="btn-dash" class="px-4 py-2 rounded-lg text-sm font-bold bg-sky-400 text-slate-950">Dashboard</button>
+        <button onclick="openTab('gym')" id="btn-gym" class="px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white">Workouts &amp; PRs</button>
+        <button onclick="openTab('rec')" id="btn-rec" class="px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white">Recruiting</button>
+      </div>
     </div>
   </header>
 
-  <main id="view-dashboard" class="max-w-7xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="card p-5 flex items-center justify-between">
+  <main id="tab-dash" class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex justify-between items-center">
         <div>
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Cumulative GPA</p>
-          <p id="gpaDisplay" class="text-3xl font-extrabold text-slate-900 mt-1">0.00</p>
-          <span id="eligibilityBadge" class="inline-block mt-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">Add Courses Below</span>
+          <p class="text-xs font-bold uppercase text-slate-400">Cumulative GPA</p>
+          <p id="gpaVal" class="text-3xl font-extrabold mt-1">0.00</p>
+          <span id="gpaTag" class="inline-block mt-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">Add Courses</span>
         </div>
         <div class="h-12 w-12 rounded-xl bg-slate-900 text-sky-400 flex items-center justify-center font-extrabold">GPA</div>
       </div>
 
-      <div class="card p-5">
-        <div class="flex justify-between items-start">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Next Big Game / Meet</p>
-          <span id="countdownBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-900 text-white">Set Date</span>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex justify-between">
+          <p class="text-xs font-bold uppercase text-slate-400">Next Big Game</p>
+          <span id="daysBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-900 text-white">Set Date</span>
         </div>
-        <input id="nextGameName" type="text" placeholder="vs. Rival High School" class="mt-1.5 w-full font-bold text-slate-900 text-lg focus:outline-none" />
-        <input id="nextGameDate" type="date" class="mt-1 text-xs text-slate-500 focus:outline-none" />
+        <input id="inGame" type="text" placeholder="vs. Rival High School" class="mt-1.5 w-full font-bold text-lg focus:outline-none" />
+        <input id="inDate" type="date" class="mt-1 text-xs text-slate-500 focus:outline-none" />
       </div>
 
-      <div class="card p-5">
-        <div class="flex justify-between items-center">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Daily Hydration Goal</p>
-          <span id="waterText" class="text-sm font-extrabold text-blue-900">0 / 8 Bottles</span>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex justify-between">
+          <p class="text-xs font-bold uppercase text-slate-400">Hydration Goal</p>
+          <span id="waterTxt" class="text-sm font-extrabold text-blue-900">0 / 8 Bottles</span>
         </div>
         <div class="w-full bg-slate-100 h-3 rounded-full mt-3 overflow-hidden">
-          <div id="waterBar" class="bg-sky-400 h-3 rounded-full transition-all" style="width:0%"></div>
+          <div id="waterFill" class="bg-sky-400 h-3 rounded-full transition-all" style="width:0%"></div>
         </div>
         <div class="flex gap-2 mt-3">
-          <button onclick="changeWater(1)" class="flex-1 py-1.5 rounded-lg bg-slate-900 hover:bg-blue-900 text-white text-xs font-bold">+1 Bottle</button>
-          <button onclick="changeWater(-1)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">-1</button>
+          <button onclick="addWater(1)" class="flex-1 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">+1 Bottle</button>
+          <button onclick="addWater(-1)" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">-1</button>
         </div>
       </div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-3 card p-5 space-y-4 text-sm">
-        <h2 class="text-sm font-extrabold uppercase tracking-wider border-b border-slate-100 pb-3">Recovery Check-In</h2>
+      <div class="lg:col-span-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3 text-sm">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider border-b pb-2">Recovery Check-In</h2>
         <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Hours Slept Last Night</label>
-          <input id="sleepHours" type="number" step="0.5" placeholder="8.0" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          <label class="text-xs font-semibold text-slate-500">Hours Slept</label>
+          <input id="inSleep" type="number" step="0.5" placeholder="8.0" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-200" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Soreness (1 = Fresh, 5 = Beat)</label>
-          <select id="sorenessLevel" class="w-full px-3 py-2 rounded-lg border border-slate-200">
-            <option value="1">1 - Game Ready / Fresh</option>
-            <option value="2">2 - Light Muscle Fatigue</option>
-            <option value="3">3 - Moderate Soreness</option>
-            <option value="4">4 - Heavy Legs / Need Ice</option>
-            <option value="5">5 - Max Recovery Needed</option>
+          <label class="text-xs font-semibold text-slate-500">Soreness (1–5)</label>
+          <select id="inSore" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-200">
+            <option value="1">1 - Game Ready</option>
+            <option value="2">2 - Light Fatigue</option>
+            <option value="3">3 - Moderate</option>
+            <option value="4">4 - Heavy Legs</option>
+            <option value="5">5 - Max Recovery</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Pre-Practice / Game Fuel</label>
-          <textarea id="fuelNotes" rows="3" placeholder="e.g., Chicken bowl, banana, electrolytes..." class="w-full px-3 py-2 rounded-lg border border-slate-200"></textarea>
+          <label class="text-xs font-semibold text-slate-500">Pre-Game Fuel</label>
+          <textarea id="inFuel" rows="3" placeholder="Meal & hydration notes..." class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-200"></textarea>
         </div>
       </div>
 
       <div class="lg:col-span-6 space-y-6">
-        <div class="card p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <h2 class="text-sm font-extrabold uppercase tracking-wider">Class &amp; Training Schedule</h2>
-            <div class="flex gap-1 bg-slate-100 p-1 rounded-lg">
-              <button onclick="setDay('Mon')" class="day-pill px-2.5 py-1 rounded text-xs font-bold bg-slate-900 text-white" data-day="Mon">Mon</button>
-              <button onclick="setDay('Tue')" class="day-pill px-2.5 py-1 rounded text-xs font-bold text-slate-600" data-day="Tue">Tue</button>
-              <button onclick="setDay('Wed')" class="day-pill px-2.5 py-1 rounded text-xs font-bold text-slate-600" data-day="Wed">Wed</button>
-              <button onclick="setDay('Thu')" class="day-pill px-2.5 py-1 rounded text-xs font-bold text-slate-600" data-day="Thu">Thu</button>
-              <button onclick="setDay('Fri')" class="day-pill px-2.5 py-1 rounded text-xs font-bold text-slate-600" data-day="Fri">Fri</button>
-              <button onclick="setDay('Sat')" class="day-pill px-2.5 py-1 rounded text-xs font-bold text-slate-600" data-day="Sat">Sat</button>
-            </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider">Class &amp; Practice Schedule</h2>
+            <div id="dayBtns" class="flex gap-1 bg-slate-100 p-1 rounded-lg"></div>
           </div>
-          <form onsubmit="addScheduleItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mt-4">
-            <input id="schedTime" type="text" placeholder="3:30 PM" required class="sm:col-span-3 px-3 py-2 text-xs rounded-lg border border-slate-200" />
-            <input id="schedTitle" type="text" placeholder="Practice / AP Bio..." required class="sm:col-span-5 px-3 py-2 text-xs rounded-lg border border-slate-200" />
-            <select id="schedType" class="sm:col-span-2 px-2 py-2 text-xs rounded-lg border border-slate-200">
-              <option value="Practice">Practice</option>
-              <option value="Class">Class</option>
-              <option value="Lift">Lift</option>
-              <option value="Game">Game</option>
+          <form onsubmit="addSched(event)" class="grid grid-cols-12 gap-2 mt-3">
+            <input id="sTime" placeholder="3:30 PM" required class="col-span-3 px-2.5 py-2 text-xs rounded-lg border" />
+            <input id="sTitle" placeholder="Practice / Class..." required class="col-span-5 px-2.5 py-2 text-xs rounded-lg border" />
+            <select id="sType" class="col-span-2 px-1.5 py-2 text-xs rounded-lg border">
+              <option>Practice</option><option>Class</option><option>Lift</option><option>Game</option>
             </select>
-            <button type="submit" class="sm:col-span-2 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">+ Add</button>
+            <button class="col-span-2 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">+ Add</button>
           </form>
-          <div id="scheduleList" class="mt-4 space-y-2"></div>
+          <div id="schedList" class="mt-3 space-y-2"></div>
         </div>
-        <div class="card p-5">
-          <h2 class="text-sm font-extrabold uppercase tracking-wider border-b border-slate-100 pb-3">Assignments &amp; Exam Deadlines</h2>
-          <form onsubmit="addTask(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mt-4">
-            <input id="taskTitle" type="text" placeholder="Assignment or exam..." required class="sm:col-span-6 px-3 py-2 text-xs rounded-lg border border-slate-200" />
-            <input id="taskCourse" type="text" placeholder="Class (e.g., History)" class="sm:col-span-4 px-3 py-2 text-xs rounded-lg border border-slate-200" />
-            <button type="submit" class="sm:col-span-2 py-2 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold">+ Task</button>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider border-b pb-3">Assignments &amp; Exams</h2>
+          <form onsubmit="addTask(event)" class="grid grid-cols-12 gap-2 mt-3">
+            <input id="tTitle" placeholder="Assignment name..." required class="col-span-6 px-2.5 py-2 text-xs rounded-lg border" />
+            <input id="tClass" placeholder="Course" class="col-span-4 px-2.5 py-2 text-xs rounded-lg border" />
+            <button class="col-span-2 py-2 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold">+ Task</button>
           </form>
-          <div id="taskList" class="mt-4 space-y-2"></div>
+          <div id="taskList" class="mt-3 space-y-2"></div>
         </div>
       </div>
 
-      <div class="lg:col-span-3 card p-5">
-        <h2 class="text-sm font-extrabold uppercase tracking-wider border-b border-slate-100 pb-3">Course Grades &amp; GPA</h2>
-        <form onsubmit="addCourse(event)" class="space-y-2 mt-4">
-          <input id="courseName" type="text" placeholder="Course (e.g., AP English)" required class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200" />
+      <div class="lg:col-span-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider border-b pb-3">Grades &amp; GPA</h2>
+        <form onsubmit="addCourse(event)" class="space-y-2 mt-3">
+          <input id="cName" placeholder="Course Name" required class="w-full px-2.5 py-2 text-xs rounded-lg border" />
           <div class="flex gap-2">
-            <select id="courseGrade" class="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-200">
-              <option value="4.0">A (4.0)</option>
-              <option value="3.7">A- (3.7)</option>
-              <option value="3.3">B+ (3.3)</option>
-              <option value="3.0">B (3.0)</option>
-              <option value="2.7">B- (2.7)</option>
-              <option value="2.0">C (2.0)</option>
-              <option value="1.0">D (1.0)</option>
+            <select id="cGrade" class="flex-1 px-2.5 py-2 text-xs rounded-lg border">
+              <option value="4.0">A (4.0)</option><option value="3.7">A- (3.7)</option><option value="3.3">B+ (3.3)</option>
+              <option value="3.0">B (3.0)</option><option value="2.0">C (2.0)</option><option value="1.0">D (1.0)</option>
             </select>
-            <button type="submit" class="px-4 py-2 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold">+ Add</button>
+            <button class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">+ Add</button>
           </div>
         </form>
-        <div id="courseList" class="mt-4 space-y-2"></div>
+        <div id="courseList" class="mt-3 space-y-2"></div>
       </div>
     </div>
   </main>
 
-  <section id="view-workouts" class="hidden max-w-5xl mx-auto px-4 sm:px-6 mt-6">
-    <div class="card p-6">
-      <h2 class="text-lg font-extrabold">Strength, Conditioning &amp; Personal Records (PRs)</h2>
-      <form onsubmit="addWorkout(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mt-4">
-        <input id="woName" type="text" placeholder="Exercise / Drill" required class="sm:col-span-5 px-3 py-2 text-xs rounded-lg border border-slate-200" />
-        <input id="woSets" type="text" placeholder="Sets x Reps" required class="sm:col-span-3 px-3 py-2 text-xs rounded-lg border border-slate-200" />
-        <input id="woPR" type="text" placeholder="Weight / PR" required class="sm:col-span-2 px-3 py-2 text-xs rounded-lg border border-slate-200" />
-        <button type="submit" class="sm:col-span-2 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">+ Log Lift</button>
+  <section id="tab-gym" class="hidden max-w-4xl mx-auto px-4 mt-6">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <h2 class="text-lg font-extrabold">Workouts &amp; Personal Records (PRs)</h2>
+      <form onsubmit="addWo(event)" class="grid grid-cols-12 gap-2 mt-4">
+        <input id="wName" placeholder="Lift / Sprint" required class="col-span-5 px-3 py-2 text-xs rounded-lg border" />
+        <input id="wSets" placeholder="Sets x Reps" required class="col-span-3 px-3 py-2 text-xs rounded-lg border" />
+        <input id="wPR" placeholder="PR" required class="col-span-2 px-3 py-2 text-xs rounded-lg border" />
+        <button class="col-span-2 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">+ Log</button>
       </form>
-      <div id="workoutList" class="mt-5 space-y-2"></div>
+      <div id="woList" class="mt-4 space-y-2"></div>
     </div>
   </section>
 
-  <section id="view-recruiting" class="hidden max-w-5xl mx-auto px-4 sm:px-6 mt-6">
-    <div class="card p-6">
-      <h2 class="text-lg font-extrabold">College Recruiting &amp; Coach Outreach Tracker</h2>
-      <form onsubmit="addSchool(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mt-4">
-        <input id="schoolName" type="text" placeholder="University Name" required class="sm:col-span-4 px-3 py-2 text-xs rounded-lg border border-slate-200" />
-        <input id="coachName" type="text" placeholder="Coach Name / Email" required class="sm:col-span-4 px-3 py-2 text-xs rounded-lg border border-slate-200" />
-        <select id="recruitStatus" class="sm:col-span-2 px-2 py-2 text-xs rounded-lg border border-slate-200">
-          <option value="Researching">Researching</option>
-          <option value="Email Sent">Email Sent</option>
-          <option value="Coach Replied">Coach Replied</option>
-          <option value="Camp / Visit">Camp / Visit</option>
+  <section id="tab-rec" class="hidden max-w-4xl mx-auto px-4 mt-6">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <h2 class="text-lg font-extrabold">College Recruiting Tracker</h2>
+      <form onsubmit="addRec(event)" class="grid grid-cols-12 gap-2 mt-4"><input id="rSchool" placeholder="University" required class="col-span-4 px-3 py-2 text-xs rounded-lg border" />
+        <input id="rCoach" placeholder="Coach / Email" required class="col-span-4 px-3 py-2 text-xs rounded-lg border" />
+        <select id="rStat" class="col-span-2 px-2 py-2 text-xs rounded-lg border">
+          <option>Researching</option><option>Email Sent</option><option>Replied</option><option>Visit</option>
         </select>
-        <button type="submit" class="sm:col-span-2 py-2 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold">+ School</button>
+        <button class="col-span-2 py-2 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold">+ Add</button>
       </form>
-      <div id="schoolList" class="mt-5 space-y-2"></div>
+      <div id="recList" class="mt-4 space-y-2"></div>
     </div>
   </section>
 
   <script>
-    let state = JSON.parse(localStorage.getItem('athleteHubData')) || {
-      name:'', sport:'', grad:'', nextGameName:'', nextGameDate:'',
-      water:0, sleep:'', soreness:'1', fuel:'', selectedDay:'Mon',
-      schedule:[], tasks:[], courses:[], workouts:[], schools:[]
-    };
-    const save = () => localStorage.setItem('athleteHubData', JSON.stringify(state));
+    let d = JSON.parse(localStorage.getItem('saHub')) || { name:'',sport:'',grad:'',game:'',date:'',water:0,sleep:'',sore:'1',fuel:'',day:'Mon',sched:[],tasks:[],courses:[],wo:[],rec:[] };
+    const save = () => localStorage.setItem('saHub', JSON.stringify(d));
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat'];
 
-    function bindInputs() {
-      [['athleteName','name'],['athleteSport','sport'],['athleteGrad','grad'],
-       ['nextGameName','nextGameName'],['nextGameDate','nextGameDate'],
-       ['sleepHours','sleep'],['sorenessLevel','soreness'],['fuelNotes','fuel']].forEach(([id, key]) => {
-        const el = document.getElementById(id);
-        el.value = state[key] || '';
-        el.oninput = () => { state[key] = el.value; save(); if (key === 'nextGameDate') updateCountdown(); };
+    function init() {
+      [['inName','name'],['inSport','sport'],['inGrad','grad'],['inGame','game'],['inDate','date'],['inSleep','sleep'],['inSore','sore'],['inFuel','fuel']].forEach(([id,k]) => {
+        const el = document.getElementById(id); el.value = d[k] || '';
+        el.oninput = () => { d[k] = el.value; save(); if(k==='date') calcDays(); };
       });
+      calcDays(); renderWater(); renderDays(); renderSched(); renderTasks(); renderCourses(); renderWo(); renderRec();
     }
 
-    function updateCountdown() {
-      const b = document.getElementById('countdownBadge');
-      if (!state.nextGameDate) { b.textContent = 'Set Date'; return; }
-      const diff = Math.ceil((new Date(state.nextGameDate + 'T00:00:00') - new Date().setHours(0,0,0,0)) / 86400000);
-      b.textContent = diff > 0 ? `${diff} Days Left` : diff === 0 ? 'GAME DAY!' : 'Completed';
+    function calcDays() {
+      if(!d.date) { daysBadge.textContent = 'Set Date'; return; }
+      const diff = Math.ceil((new Date(d.date+'T00:00:00') - new Date().setHours(0,0,0,0))/86400000);
+      daysBadge.textContent = diff > 0 ? diff + ' Days Left' : diff === 0 ? 'GAME DAY!' : 'Done';
     }
 
-    function changeWater(d) { state.water = Math.max(0, Math.min(8, (state.water || 0) + d)); save(); renderWater(); }
-    function renderWater() {
-      waterText.textContent = `${state.water} / 8 Bottles`;
-      waterBar.style.width = `${(state.water / 8) * 100}%`;
+    function addWater(n) { d.water = Math.max(0, Math.min(8, (d.water||0)+n)); save(); renderWater(); }
+    function renderWater() { waterTxt.textContent = d.water + ' / 8 Bottles'; waterFill.style.width = (d.water/8*100)+'%'; }
+
+    function setDay(day) { d.day = day; save(); renderDays(); renderSched(); }
+    function renderDays() {
+      dayBtns.innerHTML = days.map(x => `<button onclick="setDay('${x}')" class="px-2.5 py-1 rounded text-xs font-bold ${d.day===x?'bg-slate-900 text-white':'text-slate-600'}">${x}</button>`).join('');
     }
 
-    function setDay(day) {
-      state.selectedDay = day;
-      document.querySelectorAll('.day-pill').forEach(btn => {
-        btn.className = btn.dataset.day === day
-          ? 'day-pill px-2.5 py-1 rounded text-xs font-bold bg-slate-900 text-white'
-          : 'day-pill px-2.5 py-1 rounded text-xs font-bold text-slate-600';
-      });
-      renderSchedule();
+    function addSched(e) { e.preventDefault(); d.sched.push({id:Date.now(),day:d.day,time:sTime.value,title:sTitle.value,type:sType.value}); e.target.reset(); save(); renderSched(); }
+    function renderSched() {
+      const items = d.sched.filter(i => i.day === d.day);
+      schedList.innerHTML = items.length ? items.map(i => `<div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 border text-xs"><div class="flex gap-2 items-center"><span class="font-bold text-slate-500">${i.time}</span><span class="font-semibold text-sm">${i.title}</span></div><div class="flex gap-2 items-center"><span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-bold">${i.type}</span><button onclick="del('sched',${i.id})" class="text-slate-400 hover:text-red-500 font-bold">✕</button></div></div>`).join('') : `<p class="text-xs text-slate-400 text-center py-2">No events for ${d.day}</p>`;
     }
 
-    function addScheduleItem(e) {
-      e.preventDefault();
-      state.schedule.push({ id:Date.now(), day:state.selectedDay, time:schedTime.value, title:schedTitle.value, type:schedType.value });
-      e.target.reset(); save(); renderSchedule();
-    }
-    function renderSchedule() {
-      const colors = { Practice:'bg-sky-100 text-sky-900', Class:'bg-slate-100 text-slate-800', Lift:'bg-indigo-100 text-indigo-900', Game:'bg-blue-900 text-white' };
-      const items = state.schedule.filter(i => i.day === state.selectedDay);
-      scheduleList.innerHTML = items.length ? items.map(i => `
-        <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50">
-          <div class="flex items-center gap-3"><span class="text-xs font-bold text-slate-500 w-16">${i.time}</span><span class="text-sm font-semibold">${i.title}</span></div>
-          <div class="flex items-center gap-2"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${colors[i.type]}">${i.type}</span><button onclick="del('schedule',${i.id})" class="text-slate-400 hover:text-red-500 text-xs font-bold">✕</button></div>
-        </div>`).join('') : `<p class="text-xs text-slate-400 py-3 text-center">No events scheduled for ${state.selectedDay} yet.</p>`;
-    }
-
-    function addTask(e) {
-      e.preventDefault();
-      state.tasks.push({ id:Date.now(), done:false, title:taskTitle.value, course:taskCourse.value || 'General' });
-      e.target.reset(); save(); renderTasks();
-    }
-    function toggleTask(id) { const t = state.tasks.find(x => x.id === id); if (t) t.done = !t.done; save(); renderTasks(); }
+    function addTask(e) { e.preventDefault(); d.tasks.push({id:Date.now(),done:false,title:tTitle.value,cls:tClass.value||'Class'}); e.target.reset(); save(); renderTasks(); }
+    function togTask(id) { const t = d.tasks.find(x=>x.id===id); if(t) t.done=!t.done; save(); renderTasks(); }
     function renderTasks() {
-      taskList.innerHTML = state.tasks.length ? state.tasks.map(t => `
-        <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50">
-          <label class="flex items-center gap-3 cursor-pointer">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" class="h-4 w-4 accent-blue-900" />
-            <span class="text-sm font-medium ${t.done ? 'line-through text-slate-400' : ''}">${t.title}</span>
-          </label>
-          <div class="flex items-center gap-2"><span class="text-xs font-semibold px-2 py-0.5 rounded bg-sky-100 text-sky-900">${t.course}</span><button onclick="del('tasks',${t.id})" class="text-slate-400 hover:text-red-500 text-xs font-bold">✕</button></div>
-        </div>`).join('') : `<p class="text-xs text-slate-400 py-3 text-center">No assignments added yet.</p>`;
+      taskList.innerHTML = d.tasks.length ? d.tasks.map(t => `<div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 border text-xs"><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" ${t.done?'checked':''} onchange="togTask(${t.id})" class="accent-blue-900"><span class="text-sm font-medium ${t.done?'line-through text-slate-400':''}">${t.title}</span></label><div class="flex gap-2 items-center"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-semibold">${t.cls}</span><button onclick="del('tasks',${t.id})" class="text-slate-400 hover:text-red-500 font-bold">✕</button></div></div>`).join('') : `<p class="text-xs text-slate-400 text-center py-2">No assignments yet</p>`;
     }
 
-    function addCourse(e) {
-      e.preventDefault();
-      state.courses.push({ id:Date.now(), name:courseName.value, grade:parseFloat(courseGrade.value) });
-      e.target.reset(); save(); renderCourses();
-    }
+    function addCourse(e) { e.preventDefault(); d.courses.push({id:Date.now(),name:cName.value,g:parseFloat(cGrade.value)}); e.target.reset(); save(); renderCourses(); }
     function renderCourses() {
-      courseList.innerHTML = state.courses.map(c => `
-        <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 text-xs">
-          <span class="font-semibold">${c.name}</span>
-          <div class="flex items-center gap-2"><span class="font-extrabold text-blue-900">${c.grade.toFixed(1)}</span><button onclick="del('courses',${c.id})" class="text-slate-400 hover:text-red-500 font-bold">✕</button></div>
-        </div>`).join('');
-      if (state.courses.length) {
-        const avg = state.courses.reduce((s,c) => s + c.grade, 0) / state.courses.length;
-        gpaDisplay.textContent = avg.toFixed(2);
-        eligibilityBadge.textContent = avg >= 2.5 ? 'Eligible • On Track' : 'Academic Watchlist';
-      } else { gpaDisplay.textContent = '0.00'; }
+      courseList.innerHTML = d.courses.map(c => `<div class="flex justify-between p-2 rounded-lg bg-slate-50 text-xs"><span class="font-semibold">${c.name}</span><div><span class="font-bold text-blue-900 mr-2">${c.g.toFixed(1)}</span><button onclick="del('courses',${c.id})" class="text-slate-400 hover:text-red-500 font-bold">✕</button></div></div>`).join('');
+      if(d.courses.length) {
+        const avg = d.courses.reduce((a,b)=>a+b.g,0)/d.courses.length;
+        gpaVal.textContent = avg.toFixed(2);
+        gpaTag.textContent = avg >= 2.5 ? 'Eligible • On Track' : 'Academic Watchlist';
+      } else { gpaVal.textContent = '0.00'; gpaTag.textContent = 'Add Courses'; }
     }
 
-    function addWorkout(e) {
-      e.preventDefault();
-      state.workouts.push({ id:Date.now(), name:woName.value, sets:woSets.value, pr:woPR.value });
-      e.target.reset(); save(); renderWorkouts();
-    }
-    function renderWorkouts() {
-      workoutList.innerHTML = state.workouts.map(w => `
-        <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50">
-          <div><p class="text-sm font-bold">${w.name}</p><p class="text-xs text-slate-500">${w.sets}</p></div>
-          <div class="flex items-center gap-3"><span class="text-xs font-extrabold px-3 py-1 rounded-full bg-blue-900 text-white">PR: ${w.pr}</span><button onclick="del('workouts',${w.id})" class="text-slate-400 hover:text-red-500 text-xs font-bold">✕</button></div>
-        </div>`).join('');
-    }
+    function addWo(e) { e.preventDefault(); d.wo.push({id:Date.now(),n:wName.value,s:wSets.value,p:wPR.value}); e.target.reset(); save(); renderWo(); }
+    function renderWo() { woList.innerHTML = d.wo.map(w => `<div class="flex justify-between items-center p-3 rounded-xl bg-slate-50 border text-sm"><div><span class="font-bold">${w.n}</span> <span class="text-xs text-slate-500">${w.s}</span></div><div><span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-900 text-white mr-2">PR: ${w.p}</span><button onclick="del('wo',${w.id})" class="text-slate-400 hover:text-red-500 text-xs font-bold">✕</button></div></div>`).join(''); }
 
-    function addSchool(e) {
-      e.preventDefault();
-      state.schools.push({ id:Date.now(), school:schoolName.value, coach:coachName.value, status:recruitStatus.value });
-      e.target.reset(); save(); renderSchools();
-    }
-    function renderSchools() {
-      schoolList.innerHTML = state.schools.map(s => `
-        <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50">
-          <div><p class="text-sm font-bold">${s.school}</p><p class="text-xs text-slate-500">${s.coach}</p></div>
-          <div class="flex items-center gap-3"><span class="text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-900">${s.status}</span><button onclick="del('schools',${s.id})" class="text-slate-400 hover:text-red-500 text-xs font-bold">✕</button></div>
-        </div>`).join('');
-    }
+    function addRec(e) { e.preventDefault(); d.rec.push({id:Date.now(),s:rSchool.value,c:rCoach.value,st:rStat.value}); e.target.reset(); save(); renderRec(); }
+    function renderRec() { recList.innerHTML = d.rec.map(r => `<div class="flex justify-between items-center p-3 rounded-xl bg-slate-50 border text-sm"><div><p class="font-bold">${r.s}</p><p class="text-xs text-slate-500">${r.c}</p></div><div><span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 mr-2">${r.st}</span><button onclick="del('rec',${r.id})" class="text-slate-400 hover:text-red-500 text-xs font-bold">✕</button></div></div>`).join(''); }
 
-    function del(key, id) { state[key] = state[key].filter(i => i.id !== id); save(); renderAll(); }
-
-    function switchTab(tab) {
-      ['dashboard','workouts','recruiting'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`tab-${t}`).className = t === tab
-          ? 'px-4 py-2 rounded-lg text-sm font-bold bg-sky-400 text-slate-950'
-          : 'px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20';
+    function del(k, id) { d[k] = d[k].filter(x=>x.id!==id); save(); init(); }
+    function openTab(t) {
+      ['dash','gym','rec'].forEach(x => {
+        document.getElementById('tab-'+x).classList.toggle('hidden', x!==t);
+        document.getElementById('btn-'+x).className = x===t ? 'px-4 py-2 rounded-lg text-sm font-bold bg-sky-400 text-slate-950' : 'px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white';
       });
     }
-
-    function loadSampleData() {
-      state = {
-        name:'Jordan Taylor', sport:'Varsity Track & Soccer', grad:'Class of 2027',
-        nextGameName:'Regional Championship vs. Westview',
-        nextGameDate:new Date(Date.now() + 5*86400000).toISOString().split('T')[0],
-        water:6, sleep:'8.5', soreness:'2', fuel:'Oatmeal + berries pre-school, turkey wrap + electrolytes before practice.',
-        selectedDay:'Mon',
-        schedule:[
-          {id:1,day:'Mon',time:'8:00 AM',title:'AP Calculus & Honors English',type:'Class'},
-          {id:2,day:'Mon',time:'3:30 PM',title:'Team Field Practice & Sprint Drills',type:'Practice'},
-          {id:3,day:'Mon',time:'5:30 PM',title:'Lower Body Explosive Lift',type:'Lift'}
-        ],
-        tasks:[
-          {id:1,done:false,title:'Submit AP Bio Lab Report',course:'AP Bio'},
-          {id:2,done:true,title:'Complete Math Problem Set #14',course:'Calculus'}
-        ],
-        courses:[{id:1,name:'AP Calculus',grade:4.0},{id:2,name:'Honors English',grade:3.7},{id:3,name:'AP Biology',grade:4.0}],
-        workouts:[{id:1,name:'Trap Bar Deadlift',sets:'4 x 5',pr:'275 lbs'},{id:2,name:'40-Yard Dash',sets:'3 Sprints',pr:'4.62 sec'}],
-        schools:[{id:1,school:'State University (D1)',coach:'Coach Miller — recruiting@state.edu',status:'Coach Replied'}]
-      };
-      save(); renderAll();
+    function loadDemo() {
+      d = { name:'Jordan Taylor',sport:'Varsity Track & Soccer',grad:'Class of 2027',game:'Regional Championship vs. Westview',date:new Date(Date.now()+5*86400000).toISOString().split('T')[0],water:6,sleep:'8.5',sore:'2',fuel:'Oatmeal + berries, turkey wrap & electrolytes',day:'Mon',sched:[{id:1,day:'Mon',time:'8:00 AM',title:'AP Calculus & English',type:'Class'},{id:2,day:'Mon',time:'3:30 PM',title:'Team Field Practice',type:'Practice'}],tasks:[{id:1,done:false,title:'Submit AP Bio Lab Report',cls:'AP Bio'}],courses:[{id:1,name:'AP Calculus',g:4.0},{id:2,name:'Honors English',g:3.7}],wo:[{id:1,n:'Trap Bar Deadlift',s:'4 x 5',p:'275 lbs'}],rec:[{id:1,s:'State University (D1)',c:'Coach Miller — recruiting@state.edu',st:'Replied'}] };
+      save(); init();
     }
-
-    function clearAllData() { localStorage.removeItem('athleteHubData'); location.reload(); }
-
-    function renderAll() {
-      bindInputs(); updateCountdown(); renderWater();
-      setDay(state.selectedDay || 'Mon'); renderTasks();
-      renderCourses(); renderWorkouts(); renderSchools();
-    }
-    renderAll();
+    function resetAll() { localStorage.removeItem('saHub'); location.reload(); }
+    init();
   </script>
 </body>
-</html> `
+</html>
