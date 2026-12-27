@@ -286,4 +286,68 @@
       e.target.reset(); save(); renderWorkouts();
     }
     function renderWorkouts() {
-      workoutList.innerHTML = state.workouts.map(w => `
+      workoutList.innerHTML = state.workouts.map(w =>workoutList.innerHTML = state.workouts.map(w => `
+        <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50">
+          <div><p class="text-sm font-bold">${w.name}</p><p class="text-xs text-slate-500">${w.sets}</p></div>
+          <div class="flex items-center gap-3"><span class="text-xs font-extrabold px-3 py-1 rounded-full bg-blue-900 text-white">PR: ${w.pr}</span><button onclick="del('workouts',${w.id})" class="text-slate-400 hover:text-red-500 text-xs font-bold">✕</button></div>
+        </div>`).join('');
+    }
+
+    function addSchool(e) {
+      e.preventDefault();
+      state.schools.push({ id:Date.now(), school:schoolName.value, coach:coachName.value, status:recruitStatus.value });
+      e.target.reset(); save(); renderSchools();
+    }
+    function renderSchools() {
+      schoolList.innerHTML = state.schools.map(s => `
+        <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50">
+          <div><p class="text-sm font-bold">${s.school}</p><p class="text-xs text-slate-500">${s.coach}</p></div>
+          <div class="flex items-center gap-3"><span class="text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-900">${s.status}</span><button onclick="del('schools',${s.id})" class="text-slate-400 hover:text-red-500 text-xs font-bold">✕</button></div>
+        </div>`).join('');
+    }
+
+    function del(key, id) { state[key] = state[key].filter(i => i.id !== id); save(); renderAll(); }
+
+    function switchTab(tab) {
+      ['dashboard','workouts','recruiting'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`tab-${t}`).className = t === tab
+          ? 'px-4 py-2 rounded-lg text-sm font-bold bg-sky-400 text-slate-950'
+          : 'px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20';
+      });
+    }
+
+    function loadSampleData() {
+      state = {
+        name:'Jordan Taylor', sport:'Varsity Track & Soccer', grad:'Class of 2027',
+        nextGameName:'Regional Championship vs. Westview',
+        nextGameDate:new Date(Date.now() + 5*86400000).toISOString().split('T')[0],
+        water:6, sleep:'8.5', soreness:'2', fuel:'Oatmeal + berries pre-school, turkey wrap + electrolytes before practice.',
+        selectedDay:'Mon',
+        schedule:[
+          {id:1,day:'Mon',time:'8:00 AM',title:'AP Calculus & Honors English',type:'Class'},
+          {id:2,day:'Mon',time:'3:30 PM',title:'Team Field Practice & Sprint Drills',type:'Practice'},
+          {id:3,day:'Mon',time:'5:30 PM',title:'Lower Body Explosive Lift',type:'Lift'}
+        ],
+        tasks:[
+          {id:1,done:false,title:'Submit AP Bio Lab Report',course:'AP Bio'},
+          {id:2,done:true,title:'Complete Math Problem Set #14',course:'Calculus'}
+        ],
+        courses:[{id:1,name:'AP Calculus',grade:4.0},{id:2,name:'Honors English',grade:3.7},{id:3,name:'AP Biology',grade:4.0}],
+        workouts:[{id:1,name:'Trap Bar Deadlift',sets:'4 x 5',pr:'275 lbs'},{id:2,name:'40-Yard Dash',sets:'3 Sprints',pr:'4.62 sec'}],
+        schools:[{id:1,school:'State University (D1)',coach:'Coach Miller — recruiting@state.edu',status:'Coach Replied'}]
+      };
+      save(); renderAll();
+    }
+
+    function clearAllData() { localStorage.removeItem('athleteHubData'); location.reload(); }
+
+    function renderAll() {
+      bindInputs(); updateCountdown(); renderWater();
+      setDay(state.selectedDay || 'Mon'); renderTasks();
+      renderCourses(); renderWorkouts(); renderSchools();
+    }
+    renderAll();
+  </script>
+</body>
+</html> `
